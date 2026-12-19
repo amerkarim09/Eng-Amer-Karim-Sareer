@@ -331,29 +331,75 @@
     }
 
     /* ---- the bed ---- */
-    /* headboard */
-    var hb=S.createLinearGradient(0,b.y-H*0.16,0,b.y+H*0.06);
-    hb.addColorStop(0,'#6b4a2a');hb.addColorStop(1,'#3d2712');
+    /* shadow under the bed */
+    S.fillStyle='rgba(0,0,0,.45)';
+    S.beginPath();S.ellipse(b.x+b.w*0.52,b.y+b.h*1.10,b.w*0.55,b.h*0.10,0,0,6.284);S.fill();
+
+    /* headboard with rounded top and slats */
+    var hbx=b.x, hby=b.y-H*0.15, hbw=b.w*0.28, hbh=b.h+H*0.15;
+    var hb=S.createLinearGradient(hbx,0,hbx+hbw,0);
+    hb.addColorStop(0,'#7a5632');hb.addColorStop(0.45,'#5c3d1e');hb.addColorStop(1,'#38230f');
     S.fillStyle=hb;
-    rr(b.x,b.y-H*0.16,b.w*0.30,b.h+H*0.16,6);S.fill();
+    S.beginPath();
+    S.moveTo(hbx,hby+hbh);
+    S.lineTo(hbx,hby+H*0.05);
+    S.quadraticCurveTo(hbx,hby,hbx+hbw*0.5,hby);
+    S.quadraticCurveTo(hbx+hbw,hby,hbx+hbw,hby+H*0.05);
+    S.lineTo(hbx+hbw,hby+hbh);
+    S.closePath();S.fill();
     S.strokeStyle='rgba(20,12,6,.6)';S.lineWidth=2;S.stroke();
-    /* mattress */
-    var mg=S.createLinearGradient(0,b.y,0,b.y+b.h);
-    mg.addColorStop(0,'#e9e1d2');mg.addColorStop(1,'#b8ad99');
-    S.fillStyle=mg;
-    rr(b.x+b.w*0.04,b.y,b.w*0.96,b.h,8);S.fill();
-    S.strokeStyle='rgba(90,80,64,.45)';S.lineWidth=1.5;S.stroke();
-    /* pillow */
-    S.fillStyle='#f2ece0';
-    rr(b.x+b.w*0.10,b.y+b.h*0.02,b.w*0.26,b.h*0.22,10);S.fill();
-    S.strokeStyle='rgba(120,110,92,.35)';S.lineWidth=1;S.stroke();
-    S.fillStyle='rgba(180,170,150,.35)';
-    S.beginPath();S.ellipse(b.x+b.w*0.23,b.y+b.h*0.13,b.w*0.10,b.h*0.05,0,0,6.284);S.fill();
-    /* bed frame edge */
-    S.fillStyle='#4a3018';
-    S.fillRect(b.x+b.w*0.02,b.y+b.h,b.w,b.h*0.10);
+    /* slats */
+    S.strokeStyle='rgba(255,226,180,.10)';S.lineWidth=1.4;
+    for(var sl=1;sl<5;sl++){
+      var slx=hbx+hbw*sl/5;
+      S.beginPath();S.moveTo(slx,hby+H*0.03);S.lineTo(slx,hby+hbh);S.stroke();
+    }
+    S.fillStyle='rgba(255,236,196,.16)';
+    S.fillRect(hbx,hby+H*0.05,hbw,H*0.004);
+
+    /* bed frame base + legs */
+    S.fillStyle='#3f2914';
+    S.fillRect(b.x,b.y+b.h,b.w,b.h*0.09);
     S.fillStyle='rgba(255,230,190,.10)';
-    S.fillRect(b.x+b.w*0.02,b.y+b.h,b.w,H*0.003);
+    S.fillRect(b.x,b.y+b.h,b.w,H*0.003);
+    S.fillStyle='#2b1c0c';
+    S.fillRect(b.x+b.w*0.06,b.y+b.h*1.09,W*0.010,H*0.055);
+    S.fillRect(b.x+b.w*0.86,b.y+b.h*1.09,W*0.010,H*0.055);
+
+    /* mattress: top face + front face */
+    var mtop=b.y+b.h*0.42;
+    var mgTop=S.createLinearGradient(0,b.y,0,mtop);
+    mgTop.addColorStop(0,'#f4eee2');mgTop.addColorStop(1,'#e2d9c7');
+    S.fillStyle=mgTop;
+    rr(b.x+b.w*0.03,b.y,b.w*0.97,b.h*0.44,10);S.fill();
+    var mgFront=S.createLinearGradient(0,mtop,0,b.y+b.h);
+    mgFront.addColorStop(0,'#d8cdb9');mgFront.addColorStop(1,'#b0a48e');
+    S.fillStyle=mgFront;
+    rr(b.x+b.w*0.03,mtop,b.w*0.97,b.h*0.58,8);S.fill();
+    S.strokeStyle='rgba(96,86,68,.35)';S.lineWidth=1.4;
+    rr(b.x+b.w*0.03,b.y,b.w*0.97,b.h*1.02,10);S.stroke();
+    /* piping along the mattress edge */
+    S.strokeStyle='rgba(255,252,244,.55)';S.lineWidth=2;
+    S.beginPath();S.moveTo(b.x+b.w*0.04,mtop);S.lineTo(b.x+b.w*0.99,mtop);S.stroke();
+    /* sheet fold across the mattress */
+    S.strokeStyle='rgba(150,140,120,.30)';S.lineWidth=1.6;
+    S.beginPath();
+    S.moveTo(b.x+b.w*0.05,b.y+b.h*0.30);
+    S.quadraticCurveTo(b.x+b.w*0.5,b.y+b.h*0.22,b.x+b.w*0.98,b.y+b.h*0.32);
+    S.stroke();
+
+    /* pillow with shading and a crease */
+    var px0=b.x+b.w*0.08, py0=b.y+b.h*0.03, pw0=b.w*0.28, ph0=b.h*0.26;
+    var pg=S.createRadialGradient(px0+pw0*0.4,py0+ph0*0.35,4,px0+pw0*0.5,py0+ph0*0.5,pw0*0.85);
+    pg.addColorStop(0,'#ffffff');pg.addColorStop(0.7,'#f0eade');pg.addColorStop(1,'#cfc4ae');
+    S.fillStyle=pg;
+    rr(px0,py0,pw0,ph0,12);S.fill();
+    S.strokeStyle='rgba(120,110,92,.40)';S.lineWidth=1.2;S.stroke();
+    S.strokeStyle='rgba(160,150,130,.35)';S.lineWidth=1;
+    S.beginPath();
+    S.moveTo(px0+pw0*0.18,py0+ph0*0.55);
+    S.quadraticCurveTo(px0+pw0*0.5,py0+ph0*0.30,px0+pw0*0.82,py0+ph0*0.62);
+    S.stroke();
 
     /* ---- the blanket from the coverage grid ---- */
     var cw=b.w/GW, ch=b.h/GH;
