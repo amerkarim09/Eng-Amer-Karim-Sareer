@@ -336,26 +336,27 @@
     S.beginPath();S.ellipse(b.x+b.w*0.52,b.y+b.h*1.10,b.w*0.55,b.h*0.10,0,0,6.284);S.fill();
 
     /* headboard with rounded top and slats */
-    var hbx=b.x, hby=b.y-H*0.15, hbw=b.w*0.28, hbh=b.h+H*0.15;
+    var hbx=b.x-b.w*0.01, hby=b.y-H*0.20, hbw=b.w*1.01, hbh=b.h*1.06+H*0.20;
     var hb=S.createLinearGradient(hbx,0,hbx+hbw,0);
     hb.addColorStop(0,'#7a5632');hb.addColorStop(0.45,'#5c3d1e');hb.addColorStop(1,'#38230f');
     S.fillStyle=hb;
     S.beginPath();
     S.moveTo(hbx,hby+hbh);
-    S.lineTo(hbx,hby+H*0.05);
-    S.quadraticCurveTo(hbx,hby,hbx+hbw*0.5,hby);
-    S.quadraticCurveTo(hbx+hbw,hby,hbx+hbw,hby+H*0.05);
+    S.lineTo(hbx,hby+H*0.035);
+    S.quadraticCurveTo(hbx,hby,hbx+hbw*0.06,hby);
+    S.lineTo(hbx+hbw*0.94,hby);
+    S.quadraticCurveTo(hbx+hbw,hby,hbx+hbw,hby+H*0.035);
     S.lineTo(hbx+hbw,hby+hbh);
     S.closePath();S.fill();
     S.strokeStyle='rgba(20,12,6,.6)';S.lineWidth=2;S.stroke();
     /* slats */
     S.strokeStyle='rgba(255,226,180,.10)';S.lineWidth=1.4;
-    for(var sl=1;sl<5;sl++){
-      var slx=hbx+hbw*sl/5;
+    for(var sl=1;sl<9;sl++){
+      var slx=hbx+hbw*sl/9;
       S.beginPath();S.moveTo(slx,hby+H*0.03);S.lineTo(slx,hby+hbh);S.stroke();
     }
     S.fillStyle='rgba(255,236,196,.16)';
-    S.fillRect(hbx,hby+H*0.05,hbw,H*0.004);
+    S.fillRect(hbx,hby+H*0.035,hbw,H*0.004);
 
     /* bed frame base + legs */
     S.fillStyle='#3f2914';
